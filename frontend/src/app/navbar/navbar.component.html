@@ -1,0 +1,16 @@
+<nav>
+  <span class="brand">☕ Cafeteria</span>
+  <div class="links" *ngIf="authService.isLoggedIn()">
+    <a routerLink="/products" routerLinkActive="active">Menu</a>
+    <a routerLink="/new-order" routerLinkActive="active">New order</a>
+    <a routerLink="/categories" routerLinkActive="active">Categories</a>
+    <a routerLink="/orders" routerLinkActive="active">Orders</a>
+    <a routerLink="/order-items" routerLinkActive="active">Order items</a>
+    <a routerLink="/payments" routerLinkActive="active">Payments</a>
+    <a routerLink="/users" routerLinkActive="active">Users</a>
+  </div>
+  <div class="user" *ngIf="authService.isLoggedIn()">
+    <span>{{ authService.getUser()?.fullName }}</span>
+    <button (click)="logout()">Logout</button>
+  </div>
+</nav>

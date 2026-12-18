@@ -1,0 +1,64 @@
+<h1>Menu</h1>
+
+<!-- ADD / EDIT FORM -->
+<form class="form-card" (ngSubmit)="save()" #productForm="ngForm">
+  <h2>{{ editingId === null ? 'Add a product' : 'Edit product #' + editingId }}</h2>
+  <div class="row">
+    <input type="text" name="name" placeholder="Name" required [(ngModel)]="form.name">
+    <input type="number" name="price" placeholder="Price" required min="0" step="0.5"
+           [(ngModel)]="form.price">
+    <select name="categoryId" [(ngModel)]="form.categoryId">
+      <option [ngValue]="0" disabled>Select category</option>
+      <option *ngFor="let category of categories" [ngValue]="category.id">
+        {{ category.name }}
+      </option>
+    </select>
+  </div>
+  <input type="text" name="description" placeholder="Description" [(ngModel)]="form.description">
+  <label class="check">
+    <input type="checkbox" name="available" [(ngModel)]="form.available"> Available
+  </label>
+  <div class="row">
+    <button type="submit"
+            [disabled]="productForm.invalid || form.categoryId === 0 || saving">
+      {{ saving ? 'Saving...' : (editingId === null ? 'Add product' : 'Save changes') }}
+    </button>
+    <button type="button" class="secondary" *ngIf="editingId !== null" (click)="cancelEdit()">
+      Cancel
+    </button>
+  </div>
+</form>
+
+<p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<!-- LIST -->
+<div class="page-header">
+  <h2>All products</h2>
+  <select [(ngModel)]="selectedCategoryId" name="category">
+    <option [ngValue]="0">All categories</option>
+    <option *ngFor="let category of categories" [ngValue]="category.id">
+      {{ category.name }}
+    </option>
+  </select>
+</div>
+
+<p *ngIf="loading">Loading products...</p>
+<p *ngIf="!loading && filteredProducts.length === 0">No products found.</p>
+
+<div class="grid" *ngIf="!loading">
+  <div class="card" *ngFor="let product of filteredProducts">
+    <span class="tag">{{ categoryName(product.categoryId) }}</span>
+    <h3>{{ product.name }}</h3>
+    <p class="description">{{ product.description }}</p>
+    <div class="card-footer">
+      <strong>{{ product.price | number:'1.2-2' }} EGP</strong>
+      <span class="badge ok" *ngIf="product.available">Available</span>
+      <span class="badge no" *ngIf="!product.available">Unavailable</span>
+    </div>
+    <div class="actions">
+      <button class="small" (click)="startEdit(product)">Edit</button>
+      <button class="small danger" (click)="deleteProduct(product)">Delete</button>
+    </div>
+  </div>
+</div>

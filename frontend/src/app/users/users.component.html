@@ -1,0 +1,36 @@
+<h1>Users</h1>
+
+<form class="form-card" (ngSubmit)="save()" #userForm="ngForm">
+  <h2>{{ editingId === null ? 'Add a user' : 'Edit user #' + editingId }}</h2>
+  <div class="row">
+    <input type="text" name="fullName" placeholder="Full name" required [(ngModel)]="form.fullName">
+    <input type="email" name="email" placeholder="Email" required [(ngModel)]="form.email">
+    <input type="text" name="password" placeholder="Password" required [(ngModel)]="form.password">
+  </div>
+  <div class="row">
+    <button type="submit" [disabled]="userForm.invalid || saving">
+      {{ saving ? 'Saving...' : (editingId === null ? 'Add user' : 'Save changes') }}
+    </button>
+    <button type="button" class="secondary" *ngIf="editingId !== null" (click)="cancelEdit()">Cancel</button>
+  </div>
+</form>
+
+<p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+<p *ngIf="loading">Loading users...</p>
+
+<table *ngIf="!loading && users.length > 0">
+  <thead><tr><th>#</th><th>Name</th><th>Email</th><th></th></tr></thead>
+  <tbody>
+    <tr *ngFor="let user of users">
+      <td>{{ user.id }}</td>
+      <td>{{ user.fullName }} <span class="tag" *ngIf="isMe(user)">you</span></td>
+      <td>{{ user.email }}</td>
+      <td class="actions">
+        <button class="small" (click)="startEdit(user)">Edit</button>
+        <button class="small danger" (click)="deleteUser(user)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p *ngIf="!loading && users.length === 0">No users.</p>

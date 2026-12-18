@@ -1,0 +1,3 @@
+.filter { margin-bottom: 16px; align-items: center; }
+.filter input { max-width: 220px; flex: none; }
+td input { width: 90px; }

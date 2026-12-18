@@ -1,0 +1,48 @@
+<h1>New order</h1>
+
+<p *ngIf="loading">Loading products...</p>
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<div class="layout" *ngIf="!loading">
+  <!-- PRODUCTS -->
+  <div class="products">
+    <p *ngIf="products.length === 0">No available products.</p>
+    <div class="item" *ngFor="let product of products">
+      <div>
+        <strong>{{ product.name }}</strong>
+        <div class="muted">{{ product.price | number:'1.2-2' }} EGP</div>
+      </div>
+      <div class="qty">
+        <button class="small secondary" type="button" (click)="decrease(product)">−</button>
+        <span>{{ quantityOf(product) }}</span>
+        <button class="small" type="button" (click)="increase(product)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary">
+    <h2>Your order</h2>
+    <p class="muted" *ngIf="cart.length === 0">Add some products first.</p>
+    <ul *ngIf="cart.length > 0">
+      <li *ngFor="let line of cart">
+        {{ line.quantity }} × {{ line.product.name }}
+        <span>{{ line.product.price * line.quantity | number:'1.2-2' }}</span>
+      </li>
+    </ul>
+    <div class="total">Total: <strong>{{ total | number:'1.2-2' }} EGP</strong></div>
+
+    <label>Pickup type
+      <select [(ngModel)]="pickupType" name="pickupType">
+        <option *ngFor="let type of pickupTypes" [value]="type">{{ type }}</option>
+      </select>
+    </label>
+    <label>Pickup time (optional)
+      <input type="time" [(ngModel)]="pickupTime" name="pickupTime">
+    </label>
+
+    <button type="button" (click)="placeOrder()" [disabled]="cart.length === 0 || saving">
+      {{ saving ? 'Placing order...' : 'Place order' }}
+    </button>
+  </div>
+</div>

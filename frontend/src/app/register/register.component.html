@@ -1,0 +1,14 @@
+<div class="login-card">
+  <h1>☕ Create account</h1>
+  <form (ngSubmit)="register()" #registerForm="ngForm">
+    <input type="text" name="fullName" placeholder="Full name" required [(ngModel)]="fullName">
+    <input type="email" name="email" placeholder="Email" required [(ngModel)]="email">
+    <input type="password" name="password" placeholder="Password" required minlength="4"
+           [(ngModel)]="password">
+    <button type="submit" [disabled]="registerForm.invalid || loading">
+      {{ loading ? 'Creating...' : 'Register' }}
+    </button>
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </form>
+  <p>Already have an account? <a routerLink="/login">Login</a></p>
+</div>

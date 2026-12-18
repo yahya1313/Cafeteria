@@ -1,0 +1,71 @@
+<h1>Orders</h1>
+<label class="show-all">
+  <input type="checkbox" [(ngModel)]="showAll" (change)="loadOrders()"> Show all orders
+</label>
+
+<button class="small" *ngIf="!createOpen" (click)="openCreate()">+ Add order</button>
+<form class="form-card" *ngIf="createOpen" (ngSubmit)="createOrder()" #orderForm="ngForm">
+  <h3>Add order</h3>
+  <div class="row">
+    <input type="number" name="userId" placeholder="User ID" required min="1" [(ngModel)]="newOrder.userId">
+    <input type="number" name="total_price" placeholder="Total" required min="0" step="0.5" [(ngModel)]="newOrder.total_price">
+    <input type="text" name="status" placeholder="Status" required [(ngModel)]="newOrder.status">
+    <input type="text" name="pickup_type" placeholder="Pickup type" required [(ngModel)]="newOrder.pickup_type">
+    <input type="time" step="1" name="pickup_time" [(ngModel)]="newOrder.pickup_time">
+  </div>
+  <div class="row">
+    <button type="submit" [disabled]="orderForm.invalid">Save</button>
+    <button type="button" class="secondary" (click)="createOpen = false">Cancel</button>
+  </div>
+</form>
+
+<p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+<p *ngIf="loading">Loading orders...</p>
+<p *ngIf="!loading && !errorMessage && orders.length === 0">
+  No orders found.
+</p>
+
+<table *ngIf="!loading && orders.length > 0">
+  <thead>
+    <tr>
+      <th>#</th><th>User</th><th>Date</th><th>Pickup</th><th>Total</th><th>Status</th><th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let order of orders">
+      <td>{{ order.id }}</td>
+      <td>{{ order.userId }}</td>
+      <td>{{ order.create_at | date:'medium' }}</td>
+      <td>
+        <ng-container *ngIf="editingId !== order.id">
+          {{ order.pickup_type }} <span *ngIf="order.pickup_time">({{ order.pickup_time }})</span>
+        </ng-container>
+        <div class="edit-cell" *ngIf="editingId === order.id">
+          <input type="text" placeholder="Pickup type" [(ngModel)]="editForm.pickup_type">
+          <input type="time" step="1" [(ngModel)]="editForm.pickup_time">
+        </div>
+      </td>
+      <td>
+        <ng-container *ngIf="editingId !== order.id">{{ order.total_price | number:'1.2-2' }} EGP</ng-container>
+        <input *ngIf="editingId === order.id" type="number" min="0" step="0.5"
+               [(ngModel)]="editForm.total_price">
+      </td>
+      <td>
+        <span class="status" *ngIf="editingId !== order.id">{{ order.status }}</span>
+        <input *ngIf="editingId === order.id" type="text" [(ngModel)]="editForm.status">
+      </td>
+      <td class="actions">
+        <ng-container *ngIf="editingId !== order.id">
+          <a class="button-link" [routerLink]="['/orders', order.id]">Details</a>
+          <button class="small" (click)="startEdit(order)">Edit</button>
+          <button class="small danger" (click)="deleteOrder(order)">Delete</button>
+        </ng-container>
+        <ng-container *ngIf="editingId === order.id">
+          <button class="small" (click)="saveOrder(order)">Save</button>
+          <button class="small secondary" (click)="cancelEdit()">Cancel</button>
+        </ng-container>
+      </td>
+    </tr>
+  </tbody>
+</table>

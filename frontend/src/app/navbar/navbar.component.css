@@ -1,0 +1,7 @@
+nav { display: flex; align-items: center; gap: 24px; background: #5a3517; color: #fff; padding: 12px 24px; }
+.brand { font-weight: bold; font-size: 20px; }
+.links { display: flex; gap: 16px; flex: 1; }
+.links a { color: #f3e5d8; text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+.links a.active { background: rgba(255,255,255,.18); color: #fff; }
+.user { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.user button { background: #f3e5d8; color: #5a3517; }

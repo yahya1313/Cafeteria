@@ -1,0 +1,32 @@
+<h1>Categories</h1>
+
+<form class="form-card" (ngSubmit)="save()" #categoryForm="ngForm">
+  <div class="row">
+    <input type="text" name="name" placeholder="Category name" required [(ngModel)]="name">
+    <button type="submit" [disabled]="categoryForm.invalid">
+      {{ editingId === null ? 'Add' : 'Save' }}
+    </button>
+    <button type="button" class="secondary" *ngIf="editingId !== null" (click)="cancelEdit()">
+      Cancel
+    </button>
+  </div>
+</form>
+
+<p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+<p *ngIf="loading">Loading categories...</p>
+
+<table *ngIf="!loading && categories.length > 0">
+  <thead><tr><th>#</th><th>Name</th><th></th></tr></thead>
+  <tbody>
+    <tr *ngFor="let category of categories">
+      <td>{{ category.id }}</td>
+      <td>{{ category.name }}</td>
+      <td class="actions">
+        <button class="small" (click)="startEdit(category)">Edit</button>
+        <button class="small danger" (click)="deleteCategory(category)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p *ngIf="!loading && categories.length === 0">No categories yet.</p>
